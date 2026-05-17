@@ -26,6 +26,7 @@ def test_headers():
     assert h == [("a", "123"), ("A", "456"), ("b", "789")]
     assert h == {"a": "123", "A": "456", "b": "789"}
     assert h != "a: 123\nA: 456\nb: 789"
+    assert h != 123  # Regression test for non-iterable comparison
 
     h = httpx.Headers({"a": "123", "b": "789"})
     assert h["A"] == "123"
